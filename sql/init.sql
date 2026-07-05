@@ -1,0 +1,24 @@
+CREATE TABLE users(
+id SERIAL PRIMARY KEY,
+username VARCHAR(50) UNIQUE NOT NULL,
+email VARCHAR(100) UNIQUE NOT NULL,
+password_hash TEXT NOT NULL
+);
+
+CREATE TABLE studios(
+id SERIAL PRIMARY KEY,
+name VARCHAR(100) NOT NULL,
+country VARCHAR(100),
+founded_year INT
+);
+
+CREATE TABLE games(
+id SERIAL PRIMARY KEY,
+title VARCHAR(100) NOT NULL,
+genre VARCHAR(50),
+release_year INT,
+studio_id INT NOT NULL,
+FOREIGN KEY(studio_id)
+REFERENCES studios(id)
+ON DELETE RESTRICT
+);
